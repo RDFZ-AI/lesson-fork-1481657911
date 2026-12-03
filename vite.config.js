@@ -1,8 +1,9 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
-const base = process.env.BASE_PATH || '/';
-if (!/^\/(?:[a-zA-Z0-9._~-]+\/)*$/.test(base)) throw new Error('BASE_PATH must start and end with /');
+const configuredBase = process.env.NEXT_PUBLIC_BASE_PATH || process.env.BASE_PATH || '/';
+const base = configuredBase.endsWith('/') ? configuredBase : configuredBase + '/';
+if (!/^\/(?:[a-zA-Z0-9._~-]+\/)*$/.test(base)) throw new Error('Invalid lesson base path');
 export default defineConfig({
   base,
   build: { outDir: 'dist/public', emptyOutDir: true, rollupOptions: { input: {
