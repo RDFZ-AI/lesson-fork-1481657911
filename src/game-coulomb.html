@@ -1,0 +1,175 @@
+
+
+
+<!-- 1 封面 -->
+<section class="page show" data-p="1">
+  <div class="inner">
+    <div class="tag">电 · 04 · 初高中</div>
+    <h1><b>库仑定律</b></h1>
+    <p style="color:var(--sub);margin-top:14px">从公元前 600 年的琥珀，到 1785 年的扭秤。五个时代，每站四步：<b>看时代 → 亮出你的解释 → 设计你的检验 → 翻开历史对答案</b>。</p>
+    <p style="color:var(--sub)">如果已启用模型点评，每一步回应你的是一位"只属于那个时代"的同行——他不知道未来，只会用当年的知识追问你。</p>
+    <p class="muted">模型点评不可用时，离线引导会接棒。</p>
+  </div>
+</section>
+
+<!-- 2 现象 -->
+<section class="page" data-p="2">
+  <div class="inner">
+    <div class="tag">现象 · 一切的起点</div>
+    <h2>吸引，又排斥</h2>
+    <canvas id="phea" width="720" height="300"></canvas>
+    <p style="margin-top:16px">带电棒靠近悬挂的软木球，球被<b>吸引</b>过来；可一旦碰上，球立刻<b>弹开</b>，再不肯回来。</p>
+    <p>这两个动作，会不会是<b>同一种力</b>的两副面孔？带着这个问题，回到公元前 600 年。</p>
+  </div>
+</section>
+
+<!-- 3 提问 -->
+<section class="page" data-p="3">
+  <div class="inner">
+    <div class="tag">提问</div>
+    <h2>出发前，留下你的问题</h2>
+    <p>只写一个你现在最想问的问题。它会陪着你走完整个旅程，最后进你的实验报告。</p>
+    <textarea id="cq" placeholder="写下你的问题……"></textarea>
+    <div class="center"><button class="btn" id="cqBtn">说出我的问题</button></div>
+    <div class="reply" id="cqRe"></div>
+  </div>
+</section>
+
+<!-- 4~23 五个时代 × 4 步：由 JS 生成 -->
+
+<!-- 扭秤 -->
+<section class="page" id="pgTor">
+  <div class="inner">
+    <div class="tag">亲手测量 · 1785</div>
+    <h2>库仑的扭秤</h2>
+    <p>器材全部给到你：<b>细悬丝、带刻度圆盘、可充电的金属针与双球、一个带电球 C、记录按钮</b>。怎么用，由你决定。</p>
+    <canvas id="tor" width="720" height="340"></canvas>
+    <div class="ctrl">
+      <label>C 球距离 <input type="range" id="rSlider" min="14" max="70" value="50" step="1"> <span class="readout">r = <b id="rVal" style="font-size:14px">50</b> 格</span></label>
+      <label>C 球电量 <input type="range" id="qSlider" min="0" max="10" value="5" step="1"> <span class="readout">q = <b id="qVal" style="font-size:14px">5</b></span></label>
+    </div>
+    <div class="ctrl">
+      <button class="btn ghost mini" id="chargeBtn">🧶 用毛皮摩擦金属针</button>
+      <button class="btn ghost mini" id="recBtn">📋 记录一组数据</button>
+      <button class="btn ghost mini" id="clrBtn">清空数据</button>
+      <span class="readout" style="margin-left:auto">测得的斥力 F = <b id="fVal">0</b> 格</span>
+    </div>
+    <table id="dataTable" style="display:none">
+      <tr><th>#</th><th>距离 r（格）</th><th>C 球电量 q</th><th>斥力 F（格）</th></tr>
+    </table>
+    <div class="hintbox" id="hintBox"></div>
+    <div class="center"><button class="btn mini ghost" id="hintBtn">我需要提示（共 3 条，用完即止）</button></div>
+  </div>
+</section>
+
+<!-- 归纳一 -->
+<section class="page" id="pgGraph">
+  <div class="inner">
+    <div class="tag">归纳 · 一</div>
+    <h2>数据会说话</h2>
+    <p>蓝点是 F 随 r 的变化；橙点是同一个 F 画在 1/r² 的横轴上。</p>
+    <canvas id="graph" width="720" height="320"></canvas>
+    <p style="margin-top:16px"><b>用你自己的话回答：F 和 r 之间是什么关系？</b></p>
+    <textarea id="g1" placeholder="例如：当 r 变成原来的 2 倍时，F ……"></textarea>
+    <div class="center"><button class="btn" id="g1Btn">提交结论</button></div>
+    <div class="reply" id="g1Re"></div>
+    <div class="hintbox" id="g1Hint"></div>
+    <div class="center"><button class="btn mini ghost" id="g1HintBtn">想不出来？接受一条提示</button></div>
+  </div>
+</section>
+
+<!-- 归纳二 -->
+<section class="page" id="pgQ">
+  <div class="inner">
+    <div class="tag">归纳 · 二</div>
+    <h2>电量呢？</h2>
+    <p>距离固定 r = 40 格，两边电量都可调。摆弄它，然后回答：F 和 q₁、q₂ 是什么关系？</p>
+    <canvas id="qsim" width="720" height="240"></canvas>
+    <div class="ctrl">
+      <label>针上电量 q₁ <input type="range" id="q1s" min="1" max="10" value="5"> <b id="q1v" style="font-size:14px">5</b></label>
+      <label>C 球电量 q₂ <input type="range" id="q2s" min="1" max="10" value="5"> <b id="q2v" style="font-size:14px">5</b></label>
+      <span class="readout">F = <b id="qF">?</b> 格</span>
+    </div>
+    <p style="margin-top:16px"><b>你的结论：</b></p>
+    <textarea id="g2" placeholder="F 和 q₁、q₂ 的关系是……"></textarea>
+    <div class="center"><button class="btn" id="g2Btn">提交结论</button></div>
+    <div class="reply" id="g2Re"></div>
+  </div>
+</section>
+
+<!-- 公式 -->
+<section class="page" id="pgForm">
+  <div class="inner">
+    <div class="tag">公式</div>
+    <h2>185 年，收束成一行字</h2>
+    <div class="formula">F = k ·
+      <span class="frac"><span class="top">q₁ · q₂</span><span>r²</span></span>
+    </div>
+    <p>静电力与<b>电量乘积成正比</b>，与<b>距离平方成反比</b>——库仑定律。k ≈ 9×10⁹ N·m²/C²，电量的单位就叫<b>库仑（C）</b>。</p>
+    <p class="muted">适用条件：真空中的点电荷——带电体大小远小于距离时才能看作"点"。</p>
+    <p>回看你五站的解释与检验设计：哪一个瞬间，你觉得"要是我活在当年，也会这么想"？</p>
+  </div>
+</section>
+
+<!-- 史料剧场 -->
+<section class="page" id="pgTh">
+  <div class="inner">
+    <div class="tag">回看历史</div>
+    <h2>平方反比，差点与你擦肩而过</h2>
+    <div style="position:relative">
+      <canvas id="thc" width="720" height="300"></canvas>
+      <div id="thSub"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+      <div class="dots" id="dots" style="display:flex;gap:6px"><i style="width:6px;height:6px;border-radius:50%;background:#3056d3"></i><i style="width:6px;height:6px;border-radius:50%;background:#e7e7e9"></i><i style="width:6px;height:6px;border-radius:50%;background:#e7e7e9"></i></div>
+      <div>
+        <button class="btn ghost mini" id="thReplay">↺ 重播本幕</button>
+        <button class="btn ghost mini" id="thNext">下一幕 →</button>
+      </div>
+    </div>
+    <div id="thEnd" style="display:none;margin-top:18px">
+      <p><b>值得回味的一笔：</b>卡文迪许的实验比库仑更早、精度更高，但他从不发表。直到 1879 年麦克斯韦整理遗稿，世人才知道。科学不仅要做出来，还要说出来。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 来源 -->
+<section class="page" id="pgSrc">
+  <div class="inner">
+    <div class="tag">来源</div>
+    <h2>本关知识点的出处</h2>
+    <div class="src"><div class="t">① 泰勒斯琥珀记载、吉尔伯特《论磁》与验电器、"electricus"命名</div>
+      <div class="d">亚里士多德《论灵魂》（转述泰勒斯）；W. Gilbert, De Magnete, 1600；郭奕玲、沈慧君《物理学史》（第 2 版），清华大学出版社，2005。</div></div>
+    <div class="src"><div class="t">② 杜菲"两种电"（1733）、莱顿瓶（1745-46）、诺莱 180 修士实验（1746）与"射流说"、富兰克林"单流体"</div>
+      <div class="d">C. F. du Fay, 皇家科学院备忘录, 1733；B. Franklin, Experiments and Observations on Electricity, 1751；J. L. Heilbron, Electricity in the 17th and 18th Centuries, 1979。</div></div>
+    <div class="src"><div class="t">③ 富兰克林杯中观察（1755）、普里斯特利猜想（1767）</div>
+      <div class="d">J. Priestley, The History and Present State of Electricity, 伦敦, 1767。</div></div>
+    <div class="src"><div class="t">④ 罗比逊 1/r^2.06 测量（1769）与卡文迪许同心球实验（约 1772，未发表）</div>
+      <div class="d">J. Robison（1801 年《大英百科全书》补编）；J. C. Maxwell（编）, The Electrical Researches of Henry Cavendish, 剑桥, 1879。</div></div>
+    <div class="src"><div class="t">⑤ 库仑扭秤原始数据（距离 36:18:9 与扭角 36°:18°:9°）、漏电处理、电摆法</div>
+      <div class="d">C. A. de Coulomb, Premier & Second Mémoire sur l'Électricité, 科学院院刊, 1785；Feynman《物理学讲义》卷二第 5 章；人教社《物理》必修第三册。</div></div>
+  </div>
+</section>
+
+<!-- 报告 -->
+<section class="page" id="pgRep">
+  <div class="inner">
+    <div class="tag">实验报告</div>
+    <h2>你的实验报告</h2>
+    <p>系统已汇总你的提问、五次解释、五次检验设计与数据。补上"结论与反思"即可导出。</p>
+    <textarea id="concl" placeholder="结论与反思：对照库仑当年的做法，你差的是仪器、时间，还是运气？"></textarea>
+    <div class="center"><button class="btn" id="genBtn">生成报告</button></div>
+    <div id="reportOut"></div>
+    <div class="center" style="margin-top:14px">
+      <button class="btn ghost" id="copyBtn" style="display:none">📋 复制报告</button>
+      <button class="btn ghost" id="dlBtn" style="display:none">⬇ 下载 .txt</button>
+    </div>
+  </div>
+</section>
+
+<div class="pagenav">
+  <button id="prevB">← 上一页</button>
+  <span id="pnum"></span>
+  <button id="nextB" class="primary">下一页 →</button>
+</div>
+

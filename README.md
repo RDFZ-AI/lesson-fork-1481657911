@@ -2,6 +2,27 @@
 
 > 像富兰克林、法拉第一样思考：在一个个自然现象前提问、实验、验证，然后看看历史上的物理学家当年是怎么做的。
 
+## 构建和启动
+
+需要 Node.js 20.19+（或 22.12+）和 pnpm。仓库根目录执行：
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run build
+PORT=3000 HOSTNAME=0.0.0.0 node dist/server/index.mjs
+```
+
+访问 `http://localhost:3000/`。构建产物位于 `dist/public/` 和 `dist/server/`；将这两个目录一起复制即可运行，后台仅使用 Node 内置模块，无需安装运行依赖。健康检查为 `GET /api/health`，无需登录。
+
+部署到路径前缀时，构建和启动必须使用同一个以 `/` 开头和结尾的 `BASE_PATH`，例如：
+
+```sh
+BASE_PATH=/lesson/ pnpm run build
+BASE_PATH=/lesson/ PORT=3000 HOSTNAME=0.0.0.0 node dist/server/index.mjs
+```
+
+此时首页为 `/lesson/`，健康检查为 `/lesson/api/health`。关卡进度保存在浏览器本地。库仑关的模型点评由后台调用：设置 `AI_API_KEY`，可选设置 `AI_API_URL`（OpenAI 兼容的 chat completions 地址）和 `AI_MODEL`；默认使用智谱接口与 `glm-4-flash`。未配置密钥或请求失败时使用课件原有的离线反馈。密钥只应配置在后台环境中。
+
 ## 一句话介绍
 
 为一个初中到高中早期的学生，提供一个通过"亲手重走物理学史"来学习物理知识与研究方法的互动网页游戏。
