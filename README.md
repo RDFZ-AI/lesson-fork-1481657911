@@ -22,6 +22,41 @@
 - 高中早期学生：衔接高中内容（难度标签：高中）
 - 学有余力者：稍微超纲的延伸关卡（难度标签：延伸）
 
+## 构建与部署
+
+使用 Node.js 22.13 或更高版本和 pnpm 11.13.1。本机缺少 pnpm 时，先运行 `npm install --global pnpm@11.13.1`。在仓库根目录执行：
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run build
+```
+
+- `dist/frontend/` 是 Vite 生成的静态站点，包含首页、两个实验和动画资源。将整个目录发布到静态服务器即可使用离线点评。
+- `dist/server/` 是可单独复制的 Node 服务，内含前端文件和时代背景数据。在部署机上进入复制后的目录即可启动，无需安装依赖。
+
+例如将服务挂在 `/physics/`：
+
+```sh
+cd dist/server
+HOSTNAME=0.0.0.0 PORT=3000 BASE_PATH=/physics node index.mjs
+```
+
+访问 `http://localhost:3000/physics/`。默认基址为 `/`，监听地址为 `0.0.0.0`，端口为 `3000`。页面、动画资源和点评请求均相对于站点目录寻址，更换基址可直接复用同一份产物。静态托管与后台分开部署时，将相同前缀下的 `api/` 请求转发到后台，并保留路径前缀。
+
+健康检查 `GET /api/health` 和示例基址下的 `GET /physics/api/health` 均可匿名访问，服务就绪后返回 HTTP 200。健康检查无需模型凭据。
+
+### 库仑关在线点评
+
+部署者在启动 Node 前通过运行环境注入以下变量，后台在收到学生回答时调用兼容 Chat Completions 的接口：
+
+| 环境变量 | 用途 |
+| --- | --- |
+| `AI_API_KEY` | 模型服务密钥，仅供后台使用 |
+| `AI_MODEL` | 模型服务提供的模型标识 |
+| `AI_ENDPOINT` | 可选的完整接口地址，默认使用 `https://open.bigmodel.cn/api/paas/v4/chat/completions` |
+
+未配置模型或 Key、接口超时或请求失败时，库仑关会显示原有的离线点评。首次打开新版任一页面会清除本机旧的 `gewu-ai` 凭据，同源的 `gewu-progress` 通关记录继续有效。
+
 ## 项目规划
 
 - **长期目标**：全面覆盖初高中物理知识，按声、光、力、电等板块组织，以《义务教育物理课程标准》和《普通高中物理课程标准》为知识地图。
